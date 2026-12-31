@@ -220,6 +220,8 @@ def parser() -> argparse.ArgumentParser:
     split_cmd.add_parser(sp)
     from strata_cli import topo_cmd
     topo_cmd.add_parser(sp)
+    from strata_cli import d2moe_cmd
+    d2moe_cmd.add_parser(sp)
     engine = sp.add_parser("engine", help="engine tuning and component actions")
     engine_sp = engine.add_subparsers(dest="engine_command", required=True)
     calibrate = engine_sp.add_parser("calibrate", help="measure, review and apply engine tuning")
@@ -2377,6 +2379,9 @@ def _run(a: argparse.Namespace) -> int:
         if a.command == "topo":
             from strata_cli import topo_cmd as _topo_cmd
             return _topo_cmd.run(a)
+        if a.command == "d2moe":
+            from strata_cli import d2moe_cmd as _d2moe_cmd
+            return _d2moe_cmd.run(a)
         if a.command == "bench":
             return _bench(a)
         if a.command == "timeskip":

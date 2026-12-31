@@ -25,6 +25,23 @@
 
 **Free, open source, and yours to run.** Use Strata on your desktop or with your favorite coding tools. No account needed.
 
+> ### ⚡ D2MoE Fork (`kotl1n/Strata`) — Dynamic `upfirst` MoE Support
+>
+> This fork of [`Niko1221/Strata`](https://github.com/Niko1221/Strata) adds first-class support for **[D2MoE](https://github.com/kotl1n/D2MoE)** (`upfirst` dynamic neuron routing + INT8/INT4 O_DIRECT NVMe/RAM streaming) via `strata d2moe`:
+>
+> ```bash
+> # Download Muse-Glimmer-1.5-30B-Uncensored D2MoE (~30 GB, FP8/Q8 quality at ~50% active neurons)
+> python3 terminal/strata.py d2moe pull kotl1nML/Muse-Glimmer-1.5-30B-Uncensored-D2MoE
+>
+> # Serve on 8 GB+ VRAM GPUs (OpenAI-compatible SSE API on http://127.0.0.1:8080)
+> python3 terminal/strata.py d2moe serve kotl1nML/Muse-Glimmer-1.5-30B-Uncensored-D2MoE --active 0.50 --ctx 8000
+>
+> # Interactive streaming terminal chat
+> python3 terminal/strata.py d2moe chat --url http://127.0.0.1:8080
+> ```
+>
+> Full guide & benchmarks: [docs/D2MOE.md](docs/D2MOE.md) · Weights: [kotl1nML/Muse-Glimmer-1.5-30B-Uncensored-D2MoE](https://huggingface.co/kotl1nML/Muse-Glimmer-1.5-30B-Uncensored-D2MoE) · Method: [kotl1n/D2MoE](https://github.com/kotl1n/D2MoE)
+
 ## Models
 
 <details>
